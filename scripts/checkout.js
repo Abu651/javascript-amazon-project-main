@@ -4,7 +4,7 @@ import {formatCurrency} from './utils/money.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import {deliveryOptions} from '../data/deliveryoptions.js'
 
-
+function renderCartSummary() {
 let cartSummaryHTML = '';
 
 cart.forEach((cartItem) => {
@@ -104,7 +104,7 @@ function deliveryOptionsHTML(matchingProduct, cartItem){
 
     const isChecked =  deliveryOption.id === cartItem.deliveryOptionId;
 
-    html +=`<div class="delivery-option js-delivery-option" data-product-id"${matchingProduct.id}" data-delivery-option-id= "${deliveryOptionId}">
+    html +=`<div class="delivery-option js-delivery-option" data-product-id"${matchingProduct.id}" data-delivery-option-id= "${deliveryOption.id}">
             <input type="radio" 
               ${isChecked ? 'checked' : ''} 
               class="delivery-option-input"
@@ -116,6 +116,7 @@ function deliveryOptionsHTML(matchingProduct, cartItem){
               <div class="delivery-option-price">
                 ${priceString} Shipping
               </div>
+            </div>
             </div>`
   });
 
@@ -179,10 +180,15 @@ document.querySelectorAll('.js-delete-link')
 
   updateCartQuantity();
   
-  document.querySelectorAll('js-delivery-option') 
+  document.querySelectorAll('.js-delivery-option') 
       .forEach((Element) => {
-        Element.addEventListener(click, () => {
+        Element.addEventListener('click', () => {
+          const {productId, deliveryOptionId} = Element.dataset;
           updateDeliveryOption(productId, deliveryOptionId);
+          renderCartSummary() 
         })
       });
+    };
 
+    renderCartSummary();
+    updateCartQuantity();
