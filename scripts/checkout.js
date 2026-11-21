@@ -181,9 +181,9 @@ document.querySelectorAll('.js-delete-link')
   updateCartQuantity();
   
   document.querySelectorAll('.js-delivery-option') 
-      .forEach((Element) => {
-        Element.addEventListener('click', () => {
-          const {productId, deliveryOptionId} = Element.dataset;
+      .forEach((element) => {
+        element.addEventListener('click', () => {
+          const {productId, deliveryOptionId} = element.dataset;
           updateDeliveryOption(productId, deliveryOptionId);
           renderCartSummary();
         })
