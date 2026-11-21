@@ -85,5 +85,5 @@ export function calculateCartQuantity() {
 
   matchingItem.deliveryOptionId = deliveryOptionId;
 
-  saveToStorage
+  saveToStorage();
   }

@@ -185,7 +185,7 @@ document.querySelectorAll('.js-delete-link')
         Element.addEventListener('click', () => {
           const {productId, deliveryOptionId} = Element.dataset;
           updateDeliveryOption(productId, deliveryOptionId);
-          renderCartSummary() 
+          renderCartSummary();
         })
       });
     };
