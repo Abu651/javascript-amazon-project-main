@@ -4,6 +4,7 @@ import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryoptions.js';
 import { renderPaymentSummary} from './paymentSumarry.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 export function renderCartSummary() {
     let cartSummaryHTML = '';
@@ -108,6 +109,7 @@ export function renderCartSummary() {
             return;
           }
           updateQuantity(productId, newQuantity);
+          renderCheckoutHeader();
           renderCartSummary();
           renderPaymentSummary();
         
@@ -130,17 +132,12 @@ export function renderCartSummary() {
         link.addEventListener('click', () => {
           const productId = link.dataset.productId;
           removeFromCart(productId);
+          renderCheckoutHeader();
           renderCartSummary();
           renderPaymentSummary();
         });
       });
-      
-        function updateCartQuantity() {
-          const cartCount = calculateCartQuantity();
-
-      document.querySelector('.js-checkout-header-middle-section').innerHTML = `${calculateCartQuantity()} items`;};
-
-      updateCartQuantity();
+    
       
       document.querySelectorAll('.js-delivery-option') 
           .forEach((element) => {
