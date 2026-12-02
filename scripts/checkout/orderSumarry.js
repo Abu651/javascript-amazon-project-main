@@ -2,7 +2,8 @@ import {cart, removeFromCart, calculateCartQuantity, updateQuantity, updateDeliv
 import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
-import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryoptions.js'
+import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryoptions.js';
+import { renderPaymentSummary} from './paymentSumarry.js';
 
 export function renderCartSummary() {
     let cartSummaryHTML = '';
@@ -108,6 +109,8 @@ export function renderCartSummary() {
           }
           updateQuantity(productId, newQuantity);
           renderCartSummary();
+          renderPaymentSummary();
+        
       });
       });
 
@@ -128,6 +131,7 @@ export function renderCartSummary() {
           const productId = link.dataset.productId;
           removeFromCart(productId);
           renderCartSummary();
+          renderPaymentSummary();
         });
       });
       
@@ -144,6 +148,7 @@ export function renderCartSummary() {
               const {productId, deliveryOptionId} = element.dataset;
               updateDeliveryOption(productId, deliveryOptionId);
               renderCartSummary();
+              renderPaymentSummary();
             })
           });
     };

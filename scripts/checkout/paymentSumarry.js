@@ -1,10 +1,11 @@
-import { cart } from "../../data/cart.js";
+import { cart, calculateCartQuantity } from "../../data/cart.js";
 import {getProduct } from "../../data/products.js"
 import {getDeliveryOption} from '../../data/deliveryoptions.js';
+import {formatCurrency} from '../utils/money.js';
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
-  let shipppingPriceCents = 0;
+  let shippingPriceCents = 0;
 
   cart.forEach((cartItem) => {
   const product = getProduct(cartItem.productId);
@@ -16,8 +17,9 @@ export function renderPaymentSummary() {
   } );
 
 const totalPriceCents = productPriceCents + shippingPriceCents;
-const taxCents = totalBeforeTaxCents * 0.1;
-const totalCents = totalBeforeTaxCents + taxCents;
+const taxCents = totalPriceCents * 0.1;
+const totalCents = totalPriceCents + taxCents;
+const cartQuantity = calculateCartQuantity();
 
 const paymentSummaryHTML = ` 
           <div class="payment-summary-title">
@@ -25,7 +27,7 @@ const paymentSummaryHTML = `
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div>Items (${cartQuantity}):</div>
             <div class="payment-summary-money">
             $${formatCurrency(productPriceCents)}</div>
           </div>
@@ -37,7 +39,7 @@ const paymentSummaryHTML = `
 
           <div class="payment-summary-row subtotal-row">
             <div>Total before tax:</div>
-            <div class="payment-summary-money">$${formatCurrency(totalBeforeTaxCents)}</div>
+            <div class="payment-summary-money">$${formatCurrency(totalPriceCents)}</div>
           </div>
 
           <div class="payment-summary-row">
