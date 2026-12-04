@@ -20,7 +20,7 @@ export function renderCartSummary() {
 
       cartSummaryHTML += `
         <div class="cart-item-container
-          js-cart-item-container-${matchingProduct.id}">
+          js-cart-item-container-${matchingProduct.id} js-cart-item-container">
           <div class="delivery-date">
             Delivery date: ${dateString}
           </div>
@@ -36,7 +36,8 @@ export function renderCartSummary() {
               <div class="product-price">
                 $${formatCurrency(matchingProduct.priceCents)}
               </div>
-              <div class="product-quantity">
+              <div class="product-quantity 
+                js-product-quantity-${matchingProduct.id}">
                 <span>
                   Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                 </span>
@@ -47,7 +48,8 @@ export function renderCartSummary() {
                 <span class="save-quantity-link link-primary js-save-link" data-product-id="${matchingProduct.id}">
                   Save
                 </span>
-                <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
+                <span class="delete-quantity-link link-primary      js-delete-link-${matchingProduct.id}
+                 js-delete-link" data-product-id="${matchingProduct.id}">
                   Delete
                 </span>
               </div>

@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../jasmine-standalone-5.1.1"
+		}
+	],
+	"settings": {}
+}
