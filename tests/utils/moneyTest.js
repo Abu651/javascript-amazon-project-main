@@ -11,4 +11,12 @@ describe('test suite: formatCurrency', () => {
   it('works with decimal values', () => {
     expect(formatCurrency(2000.5)).toEqual('20.01');
   });
+
+  it('works with cents conversion', () => {
+    expect(formatCurrency(2000.4)).toEqual('20.00');
+  });
+
+  it('works with negative number', () => {
+    expect(formatCurrency(-8.6)).toEqual('-0.09');
+  });
 });

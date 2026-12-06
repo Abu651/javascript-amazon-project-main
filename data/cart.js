@@ -1,3 +1,5 @@
+import {deliveryOptions} from "./deliveryoptions.js";
+
 export let cart;
 
 loadFromStorage();
@@ -75,6 +77,7 @@ export function calculateCartQuantity() {
         matchingItem = cartItem;
       }
     });
+   
     matchingItem.quantity = newQuantity;
     saveToStorage();
   }
@@ -88,6 +91,24 @@ export function calculateCartQuantity() {
     }
   });
 
+   let matchingDeliveryOption
+
+    deliveryOptions.forEach((option) => {
+    if (option.id === deliveryOptionId) {
+      matchingDeliveryOption = option;
+    }
+  });
+  
+
+   if (!matchingItem) {
+      return;
+    };
+
+    if(!matchingDeliveryOption) {
+      return;
+    };
+
+    
   matchingItem.deliveryOptionId = deliveryOptionId;
 
   saveToStorage();
